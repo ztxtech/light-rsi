@@ -3,12 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Light RSI · Independent review for coding agents</title>
-<meta name="description" content="Give coding agents a measurable goal and ask a fresh reviewer to reproduce each result.">
-<meta property="og:title" content="light-rsi">
-<meta property="og:description" content="An Agent Skill for repeatable tests, independent review and project-local goals.">
+<title>Light RSI · Independent code review with AI agents</title>
+<meta name="description" content="Light RSI is a lightweight Agent Skill for independent code review. One AI agent writes a fix. A second agent reruns the tests against your acceptance criteria.">
+<link rel="canonical" href="https://ztxtech.github.io/light-rsi/">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:title" content="Light RSI · Independent code review with AI agents">
+<meta property="og:description" content="One agent writes a fix. A second agent gets the goal, files and tests, then checks the fix independently. A failed check starts the next round.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ztxtech.github.io/light-rsi/">
+<meta property="og:image" content="https://ztxtech.github.io/light-rsi/review-loop.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="The nine steps of the Light RSI review loop around the project goal.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Light RSI",
+  "alternateName": "light-rsi",
+  "url": "https://ztxtech.github.io/light-rsi/",
+  "codeRepository": "https://github.com/ztxtech/light-rsi",
+  "description": "A lightweight Agent Skill for independent code review and recursive self-improvement in AI coding agents.",
+  "image": "https://ztxtech.github.io/light-rsi/review-loop.png"
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%230f7b4f' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%230f7b4f'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./styles.css">
 </head>
@@ -35,11 +54,12 @@
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow">Agent Skill · Independent review</p>
+      <p class="eyebrow">Agent Skill · Independent code review</p>
       <h1>light-rsi</h1>
       <p class="lede">
-        One agent writes the fix. A fresh reviewer gets the goal, files and tests,
-        then tries to reproduce the result. A failed check starts the next round.
+        Light RSI is a lightweight review workflow for AI coding agents. One agent
+        writes a fix. A second agent gets the goal, files and tests, then
+        checks the fix without seeing the first agent’s explanation.
       </p>
       <div class="actions">
         <a class="btn btn-primary" href="#install">
@@ -90,8 +110,8 @@
   <div class="band-inner">
     <h2>What lives where</h2>
     <p class="band-lede">
-      light-rsi owns the loop and nothing else. Plans, state, logs, traces, code, data,
-      and results stay with the host project.
+      Light RSI keeps the review loop in <code>.light-rsi/</code>. Plans, state, logs,
+      traces, code, data and results stay with the host project.
     </p>
     <div class="boundary">
       <div class="boundary-col">
@@ -127,7 +147,7 @@
 
 <section class="band band-soft" id="install">
   <div class="band-inner">
-    <h2>Run it</h2>
+    <h2>Install Light RSI for Codex</h2>
     <div class="install-grid">
       <ol class="steps">
         <li>
@@ -151,11 +171,12 @@
       </ol>
       <aside class="goal-note">
         <h3><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Try a goal</h3>
-        <p>Suppose a CSV importer duplicates orders. One successful import leaves the bug untested.</p>
-        <pre><code>Import two orders twice.
-After each run, verify two rows
-and check both IDs and amounts.
-Use a temporary database.</code></pre>
+        <p>How can a reviewer verify a fix for duplicate CSV imports? Give the second agent these acceptance criteria.</p>
+        <pre><code>Start with an empty test database.
+Import the same two orders twice.
+After each import, verify exactly
+two rows with the original order
+IDs and amounts.</code></pre>
         <p>Save your own checks in <code>.light-rsi/goal.md</code> and ask the agent to complete them.</p>
         <p class="muted">The full loop needs independent sessions, command execution and web access. You can <a href="https://github.com/ztxtech/light-rsi#try-it">try the offline helper</a> with Python and Git.</p>
       </aside>
@@ -165,7 +186,13 @@ Use a temporary database.</code></pre>
 
 <section class="band" id="why">
   <div class="band-inner">
-    <h2>Why this design works</h2>
+    <h2>How recursive self-improvement works in Light RSI</h2>
+    <p class="band-lede">
+      Each round starts with the same goal. An independent reviewer reruns the
+      tests against your acceptance criteria. If the second CSV import leaves
+      four rows, the coding agent starts the next round by investigating why
+      the importer inserted both orders again.
+    </p>
     <div class="why-grid">
       <article>
         <span class="why-num">01</span>
