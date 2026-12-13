@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>light-rsi: a lightweight RSI loop for any AGENTS.md harness</title>
-<meta name="description" content="light-rsi is a lightweight recursive self-improvement loop with gated parallel work, periodic fact review, and concise progress reporting.">
+<title>Light RSI · Independent review for coding agents</title>
+<meta name="description" content="Give coding agents a measurable goal and ask a fresh reviewer to reproduce each result.">
 <meta property="og:title" content="light-rsi">
-<meta property="og:description" content="A lightweight RSI loop for any AGENTS.md harness. Gated parallel work, periodic fact review, and concise progress reports.">
+<meta property="og:description" content="An Agent Skill for repeatable tests, independent review and project-local goals.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ztxtech.github.io/light-rsi/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%230f7b4f' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%230f7b4f'/%3E%3C/svg%3E">
@@ -35,24 +35,23 @@
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow">AGENTS.md native · no dependencies</p>
+      <p class="eyebrow">Agent Skill · Independent review</p>
       <h1>light-rsi</h1>
       <p class="lede">
-        A lightweight recursive self-improvement loop that drops into any project
-        following the <code>AGENTS.md</code> convention. Clone the folder, point the
-        agent at <code>goal.md</code>, and let it run.
+        One agent writes the fix. A fresh reviewer gets the goal, files and tests,
+        then tries to reproduce the result. A failed check starts the next round.
       </p>
       <div class="actions">
         <a class="btn btn-primary" href="#install">
           Get started
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
-        <a class="btn btn-ghost" href="https://github.com/ztxtech/light-rsi">View source</a>
+        <a class="btn btn-ghost" href="https://github.com/ztxtech/light-rsi">View on GitHub</a>
       </div>
       <dl class="stats">
         <div><dt>Goal anchor</dt><dd>1</dd></div>
         <div><dt>Agent prompts</dt><dd>3</dd></div>
-        <div><dt>Dependencies</dt><dd>0</dd></div>
+        <div><dt>Helper runtime</dt><dd>Python 3</dd></div>
       </dl>
     </div>
 
@@ -103,6 +102,7 @@
           <li><strong>memory/negative.md</strong><span>What failed, and under which conditions.</span></li>
           <li><strong>AGENTS.md</strong><span>The nine-step protocol, parallel-benefit gate, development discipline, and hard rules.</span></li>
           <li><strong>agents/</strong><span>Research, evaluation, and read-only document-review prompts.</span></li>
+          <li><strong>.gitignore and manifest</strong><span>Runtime exclusions and the baseline used for safe updates.</span></li>
         </ul>
       </div>
       <div class="boundary-line" aria-hidden="true"></div>
@@ -131,40 +131,33 @@
     <div class="install-grid">
       <ol class="steps">
         <li>
-          <h3>Clone into the project</h3>
-          <pre><code>git clone https://github.com/ztxtech/light-rsi \
-  &lt;project-root&gt;/.light-rsi</code></pre>
+          <h3>Install the global Skill</h3>
+          <pre><code>npx skills add ztxtech/light-rsi \
+  --skill light-rsi -g -a codex</code></pre>
+          <p>Update it with <code>npx skills update light-rsi -g</code>. This updates the global Skill only. Use Git and Node.js 22.20+.</p>
         </li>
         <li>
-          <h3>Point the host AGENTS.md at it</h3>
-          <pre><code>## RSI loop
-
-Before each round, read `.light-rsi/AGENTS.md`
-and run its loop. The goal is `.light-rsi/goal.md`.</code></pre>
+          <h3>Initialize a project</h3>
+          <p>In your target project, ask <code>$light-rsi Initialize this project</code>. The bundled helper creates <code>.light-rsi/</code>, runtime templates, a file baseline, and a marked pointer in the host <code>AGENTS.md</code>. Use Python 3.8+ on macOS or Linux.</p>
         </li>
         <li>
-          <h3>State the goal</h3>
-          <p>
-            On first run the loop creates <code>goal.md</code> and the memory files
-            from templates. They are git-ignored, so upstream updates never conflict
-            with your goal or memory.
-          </p>
+          <h3>Update that project's files</h3>
+          <p>After updating the global Skill, ask Codex to update this project's Light RSI files. Unchanged managed files update; goal, memory, extra files, and unreviewed local edits are preserved.</p>
+        </li>
+        <li>
+          <h3>Keep existing clones safe</h3>
+          <p>On a fresh clone, initialize again to fill in missing runtime files from the project templates. Legacy Git clones can keep using <code>git -C .light-rsi pull --ff-only</code>; migration is manual and backup-first.</p>
         </li>
       </ol>
       <aside class="goal-note">
-        <h3><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Goal mode</h3>
-        <p>
-          No harness lock-in. Anything that reads <code>AGENTS.md</code> can run
-          light-rsi: Codex, Claude Code, OpenCode, or your own loop.
-        </p>
-        <p>If the harness has a goal mode, say:</p>
-        <pre><code>Complete the goal in
-.light-rsi/goal.md.</code></pre>
-        <p class="muted">
-          The protocol takes over: gate any decomposition, diagnose, gather
-          outside evidence, implement, evaluate blind, and iterate until the
-          done criteria hold.
-        </p>
+        <h3><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Try a goal</h3>
+        <p>Suppose a CSV importer duplicates orders. One successful import leaves the bug untested.</p>
+        <pre><code>Import two orders twice.
+After each run, verify two rows
+and check both IDs and amounts.
+Use a temporary database.</code></pre>
+        <p>Save your own checks in <code>.light-rsi/goal.md</code> and ask the agent to complete them.</p>
+        <p class="muted">The full loop needs independent sessions, command execution and web access. You can <a href="https://github.com/ztxtech/light-rsi#try-it">try the offline helper</a> with Python and Git.</p>
       </aside>
     </div>
   </div>
@@ -276,17 +269,7 @@ and run its loop. The goal is `.light-rsi/goal.md`.</code></pre>
       <a href="https://github.com/ztxtech/aion">AION</a>, a harness built for
       time-series work.
     </p>
-    <p>
-      AION is a good project; it simply did not have enough compute and experiment
-      hardware behind it. So we pulled its RSI loop out into a small external
-      component that can be used every day.
-    </p>
-    <p>
-      It does not favor any harness: it follows the <code>AGENTS.md</code> convention.
-      Your harness only needs a goal mode. Point it at the goal in
-      <code>.light-rsi/</code> and it can keep going, because the agent starts from
-      this directory and runs the whole loop here.
-    </p>
+    <p><a href="https://github.com/ztxtech/light-rsi/blob/main/README_zh-CN.md" lang="zh-CN">简体中文使用指南</a></p>
   </div>
 </section>
 
