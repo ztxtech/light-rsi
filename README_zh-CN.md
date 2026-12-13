@@ -40,9 +40,9 @@ npx skills add ztxtech/light-rsi --skill light-rsi -g -a codex
   python3 "$helper" init --project "$demo/project"
   prompt="$demo/project/.light-rsi/agents/evaluator.md"
   echo 'my local edit' >> "$prompt"
-  status=0
-  python3 "$helper" update --project "$demo/project" --dry-run || status=$?
-  test "$status" = 2
+  update_rc=0
+  python3 "$helper" update --project "$demo/project" --dry-run || update_rc=$?
+  test "$update_rc" = 2
   grep -qx 'my local edit' "$prompt"
   tail -n 1 "$prompt"
 )
