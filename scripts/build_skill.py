@@ -12,6 +12,7 @@ from typing import Dict, Optional, Sequence
 SOURCE_ROOT = Path(__file__).resolve().parents[1]
 SKILL_ROOT = SOURCE_ROOT / "skills" / "light-rsi"
 PACKAGED_FILES: Dict[str, str] = {
+    "LICENSE": "LICENSE",
     "AGENTS.md": "AGENTS.md",
     "agents/document-reviewer.md": "agents/document-reviewer.md",
     "agents/evaluator.md": "agents/evaluator.md",

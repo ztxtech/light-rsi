@@ -27,6 +27,7 @@ expect_conflict() {
 run_helper init --dry-run
 test ! -e "$local_dir"
 run_helper init
+cmp LICENSE "$local_dir/LICENSE"
 cp -R "$host" "$work/initial"
 run_helper init
 run_helper update

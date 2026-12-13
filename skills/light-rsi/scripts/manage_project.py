@@ -35,6 +35,7 @@ AGENT_BLOCK = (
 # 项目副本只包含循环协议、专家提示词和模板。
 # Skill 自身的说明与管理脚本不复制到宿主项目。
 RESOURCE_FILES: Dict[str, str] = {
+    "LICENSE": "LICENSE",
     "AGENTS.md": "AGENTS.md",
     "agents/document-reviewer.md": "agents/document-reviewer.md",
     "agents/evaluator.md": "agents/evaluator.md",
