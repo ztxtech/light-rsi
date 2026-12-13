@@ -112,3 +112,7 @@ Run `python3 scripts/build_skill.py` after editing canonical files. The checks c
 Light RSI adapts the goal and review loop from [AION](https://github.com/ztxtech/aion), a time-series research project. The [protocol](AGENTS.md) defines the nine stages of recursive self-improvement and the conditions for stopping.
 
 [Report a reproducible problem](https://github.com/ztxtech/light-rsi/issues/new) with the command, expected result, and actual output. Remove private project details first.
+
+## License
+
+[MIT](LICENSE) © 2026 ztxtech

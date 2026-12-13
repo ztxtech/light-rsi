@@ -1,5 +1,6 @@
 ---
 name: light-rsi
+license: MIT
 description: Set up, run, or update Light RSI in a project. Use for goal-driven coding with measurable acceptance checks, independent review in a fresh session, and progress reports. 支持初始化、独立验收和进度查询。
 ---
 

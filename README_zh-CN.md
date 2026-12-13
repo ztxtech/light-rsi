@@ -57,3 +57,7 @@ npx skills add ztxtech/light-rsi --skill light-rsi -g -a codex
 - 旧版手动克隆请先备份目标、记忆和自定义提示词。核对远端后可继续使用 `git -C .light-rsi pull --ff-only`。
 
 遇到问题时，请附上复现命令、预期结果和实际输出，隐去项目私有信息。[提交问题](https://github.com/ztxtech/light-rsi/issues/new)
+
+## 许可证
+
+[MIT](LICENSE) © 2026 ztxtech
